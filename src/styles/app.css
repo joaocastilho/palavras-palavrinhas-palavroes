@@ -378,7 +378,7 @@ a:hover {
 
 .right-rail-dock {
   position: fixed;
-  right: max(16px, calc(50% - 718px));
+  right: max(16px, calc(50% - 746px));
   top: 50%;
   transform: translateY(-50%);
   z-index: 40;
@@ -1740,13 +1740,13 @@ dialog.stats-bubble {
 /* Tablet & Mobile Responsive Polish (1380px, 820px, 720px, 480px / 360px) */
 @media (max-width: 1560px) {
   .words-main {
-    padding-right: 36px;
+    padding-right: 64px;
   }
 }
 
 @media (max-width: 1380px) {
   .words-main {
-    padding-right: 112px;
+    padding-right: 140px;
   }
 }
 
@@ -1767,7 +1767,7 @@ dialog.stats-bubble {
   }
 
   .words-main {
-    padding-right: 68px;
+    padding-right: 92px;
   }
 
   .right-rail-dock {
