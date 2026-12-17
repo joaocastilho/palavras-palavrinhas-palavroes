@@ -373,17 +373,26 @@ a:hover {
 }
 
 /* ===========================
-   Vertical Right-Edge Year Scrubber (Google Photos-style + Draggable Marker)
+   Right Rail Dock: Vertical Timeline + Scroll-to-Top Directly Beneath
    =========================== */
 
-.year-scrubber {
+.right-rail-dock {
   position: fixed;
-  right: 18px;
+  right: max(16px, calc(50% - 686px));
   top: 50%;
   transform: translateY(-50%);
-  height: min(520px, calc(100dvh - 210px));
   z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 20px;
+  pointer-events: none;
   transition: top 260ms var(--ease-out);
+}
+
+.year-scrubber {
+  height: min(600px, calc(100dvh - 176px));
+  pointer-events: auto;
 }
 
 .year-scrubber-track {
@@ -553,19 +562,17 @@ a:hover {
 }
 
 /* ===========================
-   Scroll-to-Top Button
+   Scroll-to-Top Button (directly below the timeline)
    =========================== */
 
 .scroll-top-btn {
-  position: fixed;
-  right: 16px;
-  bottom: 20px;
-  z-index: 45;
+  flex: none;
+  margin-right: -8px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
   padding: 0;
   border-radius: 50%;
   background: rgba(18, 20, 28, 0.9);
@@ -576,7 +583,7 @@ a:hover {
     inset 0 1px 0 rgba(255, 255, 255, 0.08);
   backdrop-filter: blur(10px);
   opacity: 0;
-  transform: translateY(12px) scale(0.92);
+  transform: translateY(8px) scale(0.92);
   pointer-events: none;
   transition:
     opacity var(--dur-hover) var(--ease-out),
@@ -1757,16 +1764,22 @@ dialog.stats-bubble {
     padding-right: 68px;
   }
 
-  .year-scrubber {
+  .right-rail-dock {
     right: 6px;
-    top: 296px;
-    bottom: 112px;
-    height: auto;
+    top: 292px;
+    bottom: 20px;
     transform: none;
+    gap: 16px;
   }
 
-  .year-scrubber.is-expanded {
-    top: 136px;
+  .right-rail-dock.is-expanded {
+    top: 84px;
+  }
+
+  .year-scrubber {
+    flex: 1;
+    min-height: 0;
+    height: auto;
   }
 
   .year-scrubber-track {
@@ -1805,10 +1818,9 @@ dialog.stats-bubble {
   }
 
   .scroll-top-btn {
-    right: 10px;
-    bottom: 16px;
-    width: 42px;
-    height: 42px;
+    margin-right: 0;
+    width: 38px;
+    height: 38px;
   }
 
   .masthead {

@@ -36,6 +36,7 @@ export function App() {
   const [highlightedWordId, setHighlightedWordId] = createSignal<string | null>(initialSharedId);
   const [forcedVisibleUntil, setForcedVisibleUntil] = createSignal<number>(-1);
   const [showScrollTop, setShowScrollTop] = createSignal(false);
+  const [isScrolledPastHeader, setIsScrolledPastHeader] = createSignal(false);
   const [infoOpen, setInfoOpen] = createSignal(false);
   const [statsOpen, setStatsOpen] = createSignal(false);
 
@@ -242,7 +243,9 @@ export function App() {
     };
 
     const handleScroll = () => {
-      setShowScrollTop(window.scrollY > 320);
+      const y = window.scrollY;
+      setShowScrollTop(y > 320);
+      setIsScrolledPastHeader(y > 180);
     };
     handleScroll();
 
@@ -532,36 +535,41 @@ export function App() {
         </Show>
       </main>
 
-      <YearScrubber
-        years={scrubberYears()}
-        onSelectYear={jumpToYear}
-        onScrubStart={() => setForcedVisibleUntil(yearGroups().length - 1)}
-      />
-
-      <button
-        type="button"
-        class="scroll-top-btn"
-        classList={{ "is-visible": showScrollTop() }}
-        aria-label="Voltar ao topo"
-        title="Voltar ao topo"
-        tabindex={showScrollTop() ? 0 : -1}
-        onClick={scrollToTop}
+      <div
+        class="right-rail-dock"
+        classList={{ "is-expanded": isScrolledPastHeader() }}
       >
-        <svg
-          width="18"
-          height="18"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2.1"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
+        <YearScrubber
+          years={scrubberYears()}
+          onSelectYear={jumpToYear}
+          onScrubStart={() => setForcedVisibleUntil(yearGroups().length - 1)}
+        />
+
+        <button
+          type="button"
+          class="scroll-top-btn"
+          classList={{ "is-visible": showScrollTop() }}
+          aria-label="Voltar ao topo"
+          title="Voltar ao topo"
+          tabindex={showScrollTop() ? 0 : -1}
+          onClick={scrollToTop}
         >
-          <line x1="12" y1="19" x2="12" y2="5" />
-          <polyline points="5 12 12 5 19 12" />
-        </svg>
-      </button>
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.1"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <line x1="12" y1="19" x2="12" y2="5" />
+            <polyline points="5 12 12 5 19 12" />
+          </svg>
+        </button>
+      </div>
 
       <dialog
         ref={infoDialogRef}

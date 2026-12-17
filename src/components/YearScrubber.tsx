@@ -17,7 +17,6 @@ export const YearScrubber: Component<YearScrubberProps> = (props) => {
   const [activeYear, setActiveYear] = createSignal<number | null>(null);
   const [hoveredYear, setHoveredYear] = createSignal<number | null>(null);
   const [isScrubbing, setIsScrubbing] = createSignal(false);
-  const [isScrolledPastHeader, setIsScrolledPastHeader] = createSignal(false);
   const [thumbPct, setThumbPct] = createSignal(0);
   const [pillPct, setPillPct] = createSignal(0);
 
@@ -37,10 +36,6 @@ export const YearScrubber: Component<YearScrubberProps> = (props) => {
     if (list.length === 0) return;
 
     const scrollY = window.scrollY;
-    if (!isScrubbing()) {
-      setIsScrolledPastHeader(scrollY > 180);
-    }
-
     const tops = getSectionTops();
     if (tops.length === 0) return;
 
@@ -208,7 +203,6 @@ export const YearScrubber: Component<YearScrubberProps> = (props) => {
         class="year-scrubber"
         classList={{
           "is-scrubbing": isScrubbing(),
-          "is-expanded": isScrolledPastHeader(),
         }}
         aria-label="Navegação rápida por ano"
       >
