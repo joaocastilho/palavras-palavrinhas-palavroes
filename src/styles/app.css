@@ -378,7 +378,7 @@ a:hover {
 
 .right-rail-dock {
   position: fixed;
-  right: max(16px, calc(50% - 818px));
+  right: max(16px, calc(50% - 894px));
   top: 50%;
   transform: translateY(-50%);
   z-index: 40;
@@ -1738,13 +1738,13 @@ dialog.stats-bubble {
 }
 
 /* Tablet & Mobile Responsive Polish (1380px, 820px, 720px, 480px / 360px) */
-@media (max-width: 1668px) {  .words-main {    padding-right: clamp(0px, calc(834px - 50vw), 240px);
+@media (max-width: 1820px) {  .words-main {    padding-right: clamp(0px, calc(910px - 50vw), 330px);
   }
 }
 
 @media (max-width: 1228px) {
   .words-main {
-    padding-right: 220px;
+    padding-right: 296px;
   }
 }
 
@@ -1765,7 +1765,7 @@ dialog.stats-bubble {
   }
 
   .words-main {
-    padding-right: 112px;
+    padding-right: 140px;
   }
 
   .right-rail-dock {
