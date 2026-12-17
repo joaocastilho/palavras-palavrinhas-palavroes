@@ -1,0 +1,25 @@
+{
+  "name": "palavras-palavrinhas-palavroes",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "deploy": "bun run build && wrangler deploy",
+    "deploy:pages": "bun run build && wrangler pages deploy dist --project-name palavras-palavrinhas-palavroes --branch main",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "solid-js": "^1.9.5",
+    "temporal-polyfill": "^0.3.0"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.3.0",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.0",
+    "vite-plugin-solid": "^2.11.6",
+    "wrangler": "^4.10.0"
+  }
+}
